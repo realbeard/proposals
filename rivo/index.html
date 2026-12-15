@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Rivo Google Ads proposal | Digital Hothouse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1A1A1A;font-family:'Poppins',Arial,sans-serif;overflow:hidden}
+#app{display:flex;height:100%}
+#side{width:200px;flex:none;background:#111;overflow-y:auto;padding:12px 0}
+.th{display:block;margin:0 14px 12px;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;position:relative;height:96px;background:#fff}
+.th.on{border-color:#E6007E}
+.th .in{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+#stagewrap{flex:1;position:relative;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0}
+.slide{position:relative;box-sizing:border-box;width:1920px;height:1080px;overflow:hidden}
+.nav{position:absolute;bottom:14px;right:18px;display:flex;gap:8px;z-index:5}
+.nav button{background:#2A2A2A;color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:18px;cursor:pointer}
+.nav button:hover{background:#E6007E}
+@media(max-width:800px){#side{display:none}}
+section{display:flex;flex-direction:column;font-family:'Poppins','Century Gothic',Arial,sans-serif;background:#FFFFFF;color:#404040;padding:128px 128px 160px}
+section.dark{background:#1A1A1A;color:#FFFFFF}
+.label{font-size:26px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#E6007E;margin:0 0 20px;line-height:1.3}
+h2.t{font-size:60px;font-weight:800;line-height:1.1;color:#1A1A1A;margin:0 0 48px}
+.dark h2.t{color:#FFFFFF}
+.cover{justify-content:center;padding:128px}
+.cover .logo{position:absolute;left:128px;top:96px;width:300px;height:138px;object-fit:contain}
+h1.big{font-size:96px;font-weight:800;line-height:1.08;color:#FFFFFF;margin:0 0 40px;width:1500px}
+.bar{width:96px;height:8px;background:#E6007E;margin:0 0 40px}
+.sub{font-size:32px;color:#E2E2E2;margin:0;line-height:1.5}
+.cards{display:flex;gap:32px}
+.card{flex:1;background:#F7F7F7;border:1px solid #E2E2E2;border-radius:16px;padding:40px}
+.card .num{font-size:68px;font-weight:800;color:#E6007E;line-height:1.1;margin:0 0 16px}
+.card .cap{font-size:26px;line-height:1.45;margin:0;color:#404040}
+.card .ch{font-size:34px;font-weight:700;color:#1A1A1A;line-height:1.2;margin:0 0 20px}
+.card .ct{font-size:26px;line-height:1.5;margin:0 0 16px;color:#404040}
+.stats .card{padding:32px}
+.pill{background:#E6007E;color:#FFFFFF;border-radius:16px;padding:20px 28px;font-size:26px;font-weight:600;margin:8px 0 0;line-height:1.4}
+.note{background:#F7F7F7;border:1px solid #E2E2E2;border-radius:16px;padding:32px 40px;margin-top:40px}
+.note .nt{font-size:28px;margin:0;color:#1A1A1A;line-height:1.5}
+.tb{width:100%;font-size:26px;color:#404040}
+.tb th{background:#1A1A1A;color:#FFFFFF;font-weight:600;text-align:left}
+.tb td{text-align:left}
+.tb .r{text-align:right}
+.tb .pk{color:#E6007E;font-weight:700}
+.tot{background:#F7F7F7;font-weight:700}
+.ul{margin:0;padding-left:40px;font-size:28px;line-height:1.5;color:#404040}
+.ul li{margin-bottom:16px}
+.ul li::marker{color:#E6007E}
+.ul.sm{font-size:26px}
+.fn{font-size:24px;color:#5C5C5C;margin:28px 0 0;line-height:1.4}
+.foot{position:absolute;left:128px;bottom:64px;width:1000px;margin:0;font-size:24px;color:#7A7A7A}
+.pn{position:absolute;right:128px;bottom:64px;width:200px;margin:0;font-size:24px;color:#7A7A7A;text-align:right}
+.pn::after{content:attr(data-n)}
+.dark .foot{color:#A3A3A3}
+.dark .pn{color:#A3A3A3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.two{display:flex;gap:32px}
+.dcard{flex:1;background:#2A2A2A;border-radius:16px;padding:40px}
+.dcard .num{font-size:88px;font-weight:800;color:#E6007E;line-height:1.1;margin:0 0 12px}
+.dcard .cap{font-size:28px;color:#FFFFFF;margin:0;line-height:1.4}
+.dul{margin:40px 0 0;padding-left:40px;font-size:26px;line-height:1.5;color:#E2E2E2}
+.dul li{margin-bottom:12px}
+.dul li::marker{color:#E6007E}
+.next{font-size:30px;font-weight:600;color:#E6007E;margin:32px 0 0;line-height:1.4}
+
+</style>
+</head>
+<body>
+<div id="app"><div id="side"></div><div id="stagewrap"><div id="stage"></div><div class="nav"><button id="pv" aria-label="Previous slide">&#8592;</button><button id="nx" aria-label="Next slide">&#8594;</button></div></div></div>
+<template id="slides"><section id="cover" class="dark cover">
+<img class="logo" src="dh-logo-white.png" alt="Digital Hothouse logo" width="300" height="138">
+<p class="label">Google Ads proposal</p>
+<h1 class="big">Getting more qualified leads from Rivo’s Google Ads</h1>
+<div class="bar"></div>
+<p class="sub">Prepared for Rory Moss, Rivo<br>15 December 2026</p>
+</section>
+<section id="short">
+<p class="label">The short version</p>
+<h2 class="t">Most of the spend is not reaching qualified leads</h2>
+<div class="cards stats">
+<div class="card"><p class="num">$36,304</p><p class="cap">spent in 90 days</p></div>
+<div class="card"><p class="num">86</p><p class="cap">conversions reported by Google</p></div>
+<div class="card"><p class="num">13</p><p class="cap">qualified leads (2k+ in sales volume)</p></div>
+<div class="card"><p class="num">$2,450</p><p class="cap">approximate cost per qualified lead</p></div>
+</div>
+<div class="note"><p class="nt">Google reports about $422 per conversion. Only around 1 in 6 conversions is a qualified lead, so the real cost of a lead worth talking to is much higher.</p></div>
+<p class="fn">16 September to 14 December 2026, US dollars. Cost per qualified lead uses the $31,826 of spend covered by the lead-quality report.</p>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="spend">
+<p class="label">Where the money went</p>
+<h2 class="t">Three campaigns, one bidding goal</h2>
+<table class="tb">
+<tr><th style="width:28%">Campaign</th><th class="r" style="width:18%">Daily budget</th><th class="r" style="width:18%">Spend</th><th class="r" style="width:18%">Conversions</th><th class="r" style="width:18%">Per conversion</th></tr>
+<tr><td>Branded Search</td><td class="r">$193</td><td class="r">$13,900</td><td class="r">55</td><td class="r pk">$253</td></tr>
+<tr><td>NBS Core Products</td><td class="r">$80</td><td class="r">$16,727</td><td class="r">24</td><td class="r pk">$697</td></tr>
+<tr><td>NBS Competitors</td><td class="r">$48</td><td class="r">$5,677</td><td class="r">7</td><td class="r pk">$811</td></tr>
+<tr class="tot"><td>Total</td><td class="r">$321</td><td class="r">$36,304</td><td class="r">86</td><td class="r pk">$422</td></tr>
+</table>
+<div class="note"><p class="nt">Branded and Core bid on “Submit lead forms” only, so Google is rewarded for form-fills, not for the leads you actually want.</p></div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="quality">
+<p class="label">Lead quality</p>
+<h2 class="t">Branded finds qualified leads at a fraction of the cost</h2>
+<table class="tb">
+<tr><th style="width:22%">Campaign</th><th class="r" style="width:14%">Cost</th><th class="r" style="width:14%">Demo forms</th><th class="r" style="width:12%">0-1K leads</th><th class="r" style="width:16%">Qualified 2k+</th><th class="r" style="width:22%">Per qualified lead</th></tr>
+<tr><td>Branded</td><td class="r">$11,957</td><td class="r">32</td><td class="r">3</td><td class="r">9</td><td class="r pk">$1,330</td></tr>
+<tr><td>Competitors</td><td class="r">$4,689</td><td class="r">3</td><td class="r">1</td><td class="r">2</td><td class="r pk">$2,345</td></tr>
+<tr><td>Core</td><td class="r">$15,179</td><td class="r">15</td><td class="r">6</td><td class="r">2</td><td class="r pk">$7,590</td></tr>
+<tr class="tot"><td>Total</td><td class="r">$31,826</td><td class="r">50</td><td class="r">10</td><td class="r">13</td><td class="r pk">$2,450</td></tr>
+</table>
+<div class="note"><p class="nt">A qualified lead from Core costs more than five times one from Branded, yet Core takes the biggest share of budget.</p></div>
+<p class="fn">Cost per qualified lead is approximate. Figures from the Google Ads interface, 16 September to 14 December 2026, US dollars.</p>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="deals">
+<p class="label">Closed deals</p>
+<h2 class="t">Every closed deal in the period came through Branded</h2>
+<div class="cards">
+<div class="card"><p class="num">11</p><p class="cap">closed deals recorded in the 90 days, all credited to Branded Search</p></div>
+<div class="card"><p class="num">$11,579</p><p class="cap">total deal value recorded against them</p></div>
+<div class="card"><p class="num">0</p><p class="cap">credited to Core or Competitors, which took 62% of the spend</p></div>
+</div>
+<div class="note"><p class="nt">This may not be 100% accurate - currently Google credits the last ad clicked, and deals take time to close, so recent Core and Competitors clicks may not have closed yet. It is not proof, but provides a strong hint.</p></div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="caveat">
+<p class="label">A caveat on deal values</p>
+<h2 class="t">We need to understand how revenue is added</h2>
+<ul class="ul sm" data-fit="shrink">
+<li>Closed deals reach Google Ads as an import from your CRM, carrying a deal value.</li>
+<li>Since July, 14 closed deals have been imported for $11,582 in total. Three show only about $1 each, which looks like a default value applied when no deal value came through.</li>
+<li>Without those three, the average is about $1,053 per deal, not the $827 you get by averaging all 14.</li>
+<li>It is our understanding that the values may be monthly recurring revenue rather than total contract value, but we are not certain.</li>
+</ul>
+<p class="pill">What we need from Rivo: how values are added to each CRM record, whether they are monthly, annual or lifetime, and why some deals have none.</p>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="targeting">
+<p class="label">Locations</p>
+<h2 class="t">Two location questions worth settling</h2>
+<div class="two">
+<div class="card">
+<h3 class="ch">Core: South Africa</h3>
+<p class="ct">$3,540 (21% of Core spend) went to South Africa. It brought 12 of Core’s 24 conversions, but only 1 of them was a qualified lead.</p>
+<p class="ct">Without it, Core spent $13,100 for 12 conversions.</p>
+<p class="pill">Decision for Rivo: is South Africa a market specifically worth focusing on?</p>
+</div>
+<div class="card">
+<h3 class="ch">Competitors: who sees the ads</h3>
+<p class="ct">The campaign uses “presence or interest”, which is Google’s default, and targets Canada and the US. Canada took $2,930 (52% of spend) for 1 demo form, with $2,450 of it from people interested in Canada rather than physically there.</p>
+<p class="ct">US presence alone: $2,410 for 6 conversions.</p>
+<p class="pill">We would test presence-only and possibly splitting the campaigns up. The numbers are small, so it is a test, not a certainty.</p>
+</div>
+</div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="leaks">
+<p class="label">Timing and devices</p>
+<h2 class="t">Where spend leaks</h2>
+<div class="cards">
+<div class="card"><p class="num">$816</p><p class="cap">spent on Search partners for 0 conversions (Core $783, Branded $33)</p></div>
+<div class="card"><p class="num">21%</p><p class="cap">of spend goes on weekends for 9% of conversions. In Core it is 27% of spend for 2 of 24 conversions.</p></div>
+<div class="card"><p class="num">10 of 13</p><p class="cap">qualified leads came from desktop ($24.0k). Mobile spent $11.9k for 3. Tablets spent about $280 for none.</p></div>
+</div>
+<div class="note"><p class="nt">We would not switch these off blindly. We would start with Search partners, then use ad schedules and device adjustments once the cleaner data is in.</p></div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="tracking">
+<p class="label">Tracking and set-up</p>
+<h2 class="t">The foundations need tidying first</h2>
+<ul class="ul sm">
+<li>Google is optimising to form-fills. Branded and Core bid only on “Submit lead forms”, not on qualified or closed leads.</li>
+<li>Values are uneven. A 0-1K lead counts at $10 in bidding, but the 1-2k tier is not counted at all.</li>
+<li>The GA4 “demo_scheduled” goal is primary but has recorded nothing since July, and unused Smart campaign and YouTube goals are still marked primary.</li>
+<li>10 enabled ads are rated Poor, 7 of them in Competitors. Branded loses 26% of impressions to budget (last 4 weeks).</li>
+<li>A paused Performance Max campaign spent $766 for 18 conversions, mostly on blog pages. It should stay paused until values are fixed.</li>
+</ul>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="now">
+<p class="label">Action plan: now</p>
+<h2 class="t">What we would do straight away</h2>
+<ul class="ul">
+<li>Turn off Search partners on Branded and Core.</li>
+<li>Keep budgets lean over Christmas while we make the changes.</li>
+<li>Add negative keywords for the 359 search terms that never converted (about $10,900 in 90 days).</li>
+<li>Pause the zero-conversion Core keywords</li>
+<li>Exclude tablets.</li>
+<li>Confirm South Africa with you, and check in the CRM whether the 10 “telkom” leads were spam.</li>
+</ul>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="january">
+<p class="label">Action plan: January onwards</p>
+<h2 class="t">Then fix what Google is chasing</h2>
+<div class="two">
+<div class="card" style="flex:3">
+<h3 class="ch">Early January</h3>
+<ul class="ul sm">
+<li>Set new conversion values: closed deals at real value, qualified leads about $250-400, mid-size about $100-200, demo form about $20-30 (ranges to agree).</li>
+<li>Make the 0-1K tier secondary, move Branded and Core to the account-default goal, and fix or switch off the GA4 goal.</li>
+<li>Move Branded to Target Impression Share and fund it fully.</li>
+<li>Cut Core to proven keywords and move about half its budget to Branded and the competitor terms that work (Okendo, Yotpo).</li>
+<li>Rewrite Poor ads and test presence-only targeting in Competitors.</li>
+</ul>
+</div>
+<div class="card" style="flex:2">
+<h3 class="ch">Ongoing</h3>
+<ul class="ul sm">
+<li>Report on cost per qualified lead and closed deals, not form-fills.</li>
+<li>Add ad schedules and device adjustments once the data supports them.</li>
+<li>Consider Maximise Conversion Value once there are about 30 valued conversions a month.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="handover">
+<p class="label">Getting started</p>
+<h2 class="t">How we would start</h2>
+<div class="grid2">
+<div class="card"><h3 class="ch">Access and a baseline</h3><p class="ct">We take a snapshot of the account’s current settings and results, so we can measure progress from day one.</p></div>
+<div class="card"><h3 class="ch">Quick wins first</h3><p class="ct">We make the changes on the “now” list straight away, with every change logged and explained.</p></div>
+<div class="card"><h3 class="ch">Foundations first</h3><p class="ct">We start with tracking and conversion values, because every other decision depends on them.</p></div>
+<div class="card"><h3 class="ch">Reporting on outcomes</h3><p class="ct">Monthly reporting on qualified leads, cost per qualified lead and closed deals.</p></div>
+</div>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+<section id="investment" class="dark">
+<p class="label">Investment</p>
+<h2 class="t">What it would cost</h2>
+<div class="two">
+<div class="dcard"><p class="num">$1,750</p><p class="cap">per month, flat fee</p></div>
+<div class="dcard"><p class="num">$2,000</p><p class="cap">one-off setup, charged in month 1</p></div>
+</div>
+<ul class="dul">
+<li>3-month minimum, then rolling monthly.</li>
+<li>A flat fee, not a percentage of ad spend, so cutting wasted spend never reduces what we earn.</li>
+<li>Setup covers the handover, tracking and conversion value fixes, and the Branded and Core restructure.</li>
+<li>We would review the fee if monthly ad spend goes above about $15,000.</li>
+<li>Ad spend is paid directly to Google. Prices are in US dollars and exclude any applicable taxes.</li>
+</ul>
+<p class="next">Next step: confirm the open questions and we start with the handover.</p>
+<p class="foot">Digital Hothouse | Rivo Google Ads proposal</p>
+<p class="pn">&#160;</p>
+</section>
+</template>
+<script>
+(function(){
+var tpl=document.getElementById('slides').content;
+var secs=[].slice.call(tpl.querySelectorAll('section'));
+var N=secs.length,cur=0;
+secs.forEach(function(s,i){s.classList.add('slide');var p=s.querySelector('.pn');if(p)p.setAttribute('data-n',i+1)});
+var stage=document.getElementById('stage'),wrap=document.getElementById('stagewrap'),side=document.getElementById('side');
+var ths=secs.map(function(s,i){var t=document.createElement('a');t.className='th';t.href='#'+(i+1);var inn=document.createElement('div');inn.className='in';inn.appendChild(s.cloneNode(true));t.appendChild(inn);side.appendChild(t);t.addEventListener('click',function(e){e.preventDefault();go(i)});return t});
+function fit(){var w=wrap.clientWidth,h=wrap.clientHeight,k=Math.min(w/1920,h/1080);stage.style.transform='translate('+((w-1920*k)/2)+'px,'+((h-1080*k)/2)+'px) scale('+k+')';
+ths.forEach(function(t){var k2=(t.clientWidth)/1920;var inn=t.firstChild;inn.style.transform='scale('+k2+')';t.style.height=(1080*k2)+'px'})}
+function go(i){cur=Math.max(0,Math.min(N-1,i));stage.innerHTML='';stage.appendChild(secs[cur]);ths.forEach(function(t,j){t.classList.toggle('on',j===cur)});ths[cur].scrollIntoView({block:'nearest'});history.replaceState(null,'','#'+(cur+1))}
+document.addEventListener('keydown',function(e){if(['ArrowRight','ArrowDown','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1)});
+document.getElementById('nx').onclick=function(){go(cur+1)};document.getElementById('pv').onclick=function(){go(cur-1)};
+var tx=null;wrap.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});wrap.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+window.addEventListener('resize',fit);
+var h=parseInt((location.hash||'').slice(1),10);go(h>0?h-1:0);fit();setTimeout(fit,300);
+// view alerts (shared endpoint)
+try{
+var K='646810e1efc62b6bc78aebd7',P='Rivo',vid,n=1;
+try{vid=localStorage.getItem('dhv');if(!vid){vid=Math.random().toString(36).slice(2,6);localStorage.setItem('dhv',vid)}n=(parseInt(localStorage.getItem('dhn_rivo'),10)||0)+1;localStorage.setItem('dhn_rivo',n)}catch(e){vid=Math.random().toString(36).slice(2,6)}
+var t0=Date.now(),max=1;
+function send(o){o.k=K;o.p=P;o.v=vid;o.n=n;var b=JSON.stringify(o);if(navigator.sendBeacon){navigator.sendBeacon('/api/kahootz-view',new Blob([b],{type:'text/plain'}))}else{fetch('/api/kahootz-view',{method:'POST',body:b,keepalive:true})}}
+send({e:'open'});
+var origGo=go;go=function(i){origGo(i);max=Math.max(max,cur+1)};
+var left=false;function leave(){if(left)return;left=true;send({e:'leave',t:(Date.now()-t0)/1000,s:max,N:N})}
+addEventListener('pagehide',leave);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')leave();else left=false});
+}catch(e){}
+})();
+</script>
+</body>
+</html>
